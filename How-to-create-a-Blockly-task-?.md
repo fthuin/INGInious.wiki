@@ -54,44 +54,12 @@ Blockly.JavaScript['maze_moveForward'] = function(block) {
 };
 ```
 
-For the visual logic, you have written a command that handle both move forward and move backward, and you called it `move` as a static method of `Maze`. This piece of code is not very interesting, don't try to understand it, but keep in mind that this is not the method you called in the translation of your block and it has 2 arguments.
+For the visual logic, you have written a command that handle both move forward and move backward, and you called it `move` as a static method of `Maze`. As you can see, it does not correspond to the call you make in the translation of the block.
 
 ```javascript
-/**
- * Attempt to move pegman forward or backward.
- * @param {number} direction Direction to move (0 = forward, 2 = backward).
- * @param {string} id ID of block that triggered this action.
- * @throws {true} If the end of the maze is reached.
- * @throws {false} If Pegman collides with a wall.
- */
 Maze.move = function(direction, id) {
-    var isNotAPath = !Maze.isPath(direction, null);
-    if (isNotAPath) {
-        Maze.log.push(['fail_' + (direction ? 'backward' : 'forward'), id]);
-        Maze.result = Maze.ResultType.ERROR;
-    }
-    // If moving backward, flip the effective direction.
-    var effectiveDirection = Maze.pegmanD + direction;
-    var command;
-    switch (Maze.constrainDirection4(effectiveDirection)) {
-        case Maze.DirectionType.NORTH:
-            if (isNotAPath) Maze.pegmanY++;
-            command = 'north';
-            break;
-        case Maze.DirectionType.EAST:
-            if (isNotAPath) Maze.pegmanX--;
-            command = 'east';
-            break;
-        case Maze.DirectionType.SOUTH:
-            if (isNotAPath) Maze.pegmanY--;
-            command = 'south';
-            break;
-        case Maze.DirectionType.WEST:
-            if (isNotAPath) Maze.pegmanX++;
-            command = 'west';
-            break;
-    }
-    Maze.log.push([command, id]);
+    // ...
+    // Handle move forward and move backward
 };
 ```
 
